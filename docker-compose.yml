@@ -11,5 +11,14 @@ services:
     volumes:
       - pgdata:/var/lib/postgresql/data       # keeps data after restarts
       - ./db/init:/docker-entrypoint-initdb.d # runs our SQL on first start
+
+  adminer:
+    image: adminer
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    depends_on:
+      - db
 volumes:
   pgdata:
+
