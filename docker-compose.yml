@@ -1,0 +1,15 @@
+services:
+  db:
+    image: pgvector/pgvector:pg16      # Postgres 16 with pgvector included
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${DB_USER}        # values come from your .env file
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_NAME}
+    ports:
+      - "${DB_PORT}:5432"              # laptop port : container port
+    volumes:
+      - pgdata:/var/lib/postgresql/data       # keeps data after restarts
+      - ./db/init:/docker-entrypoint-initdb.d # runs our SQL on first start
+volumes:
+  pgdata:
